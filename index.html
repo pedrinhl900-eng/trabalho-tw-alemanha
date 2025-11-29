@@ -4,159 +4,314 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alemanha</title>
-    <link rel="stylesheet" href="alemanha.css">
+
+    <!-- FONTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===========================
+   PALETA DE CORES
+   =========================== */
+
+:root {
+    --preto: #000;
+    --vermelho: #DD0000;
+    --dourado: #FFCE00;
+    --branco: #fff;
+    --cinza: #f5f5f5;
+    --cinza-escuro: #333;
+    --fonte-titulo: 'Poppins', sans-serif;
+    --fonte-texto: 'Arial', sans-serif;
+}
+
+/* ===========================
+   ANIMAÇÕES
+   =========================== */
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade {
+    animation: fade 1s ease forwards;
+}
+
+/* ===========================
+   GLOBAL
+   =========================== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cinza);
+    color: var(--cinza-escuro);
+    font-family: var(--fonte-texto);
+    line-height: 1.7;
+    scroll-behavior: smooth;
+}
+
+/* ===========================
+   HEADER
+   =========================== */
+
+header {
+    background: linear-gradient(to right, var(--preto), var(--vermelho), var(--dourado));
+    padding: 35px;
+    text-align: center;
+    color: var(--branco);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+header h1 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 3rem;
+    letter-spacing: 1px;
+    animation: fade 1s ease;
+}
+
+/* NAV */
+
+nav {
+    margin-top: 18px;
+}
+
+nav a {
+    color: var(--branco);
+    margin: 0 10px;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 7px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.1);
+}
+
+/* ===========================
+   SEÇÕES
+   =========================== */
+
+section {
+    padding: 45px;
+    max-width: 1100px;
+    margin: 50px auto;
+    background: var(--branco);
+    border-radius: 22px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    animation: fade 0.8s ease;
+}
+
+/* TÍTULOS */
+
+section h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 2.2rem;
+    border-left: 10px solid var(--vermelho);
+    padding-left: 15px;
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   IMAGENS
+   =========================== */
+
+section img {
+    width: 80%;
+    max-width: 450px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 18px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+section img:hover {
+    transform: scale(1.05);
+}
+
+/* ===========================
+   LAYOUT LADO A LADO
+   =========================== */
+
+.layout-lado {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.layout-lado img {
+    width: 40%;
+    max-width: 350px;
+}
+
+.layout-lado .texto {
+    width: 55%;
+    font-size: 1.1rem;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 768px) {
+    .layout-lado {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .layout-lado img {
+        width: 85%;
+        max-width: 330px;
+    }
+
+    .layout-lado .texto {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+
+footer {
+    margin-top: 60px;
+    background: var(--preto);
+    color: var(--branco);
+    text-align: center;
+    padding: 18px;
+    font-size: 0.9rem;
+}
+
+</style>
+
 </head>
 
 <body>
 
-<header class="topo">
+<header>
     <h1>História da Alemanha</h1>
 
     <nav>
         <a href="#t1">Início</a>
         <a href="#t2">História</a>
         <a href="#t3">Cultura</a>
-        <a href="#t4">Ciência e Filosofia</a>
-        <a href="#t5">Economia e Tecnologia</a>
-        <a href="#t6">Geografia e Turismo</a>
-        <a href="#t7">Política e Sociedade</a>
-        <a href="#t8">Guerras e Conflitos</a>
-        <a href="#t9">Arte e Arquitetura</a>
-        <a href="#t10">Alemanha Contemporânea</a>
+        <a href="#t4">Ciência</a>
+        <a href="#t5">Economia</a>
+        <a href="#t6">Geografia</a>
+        <a href="#t7">Política</a>
+        <a href="#t8">Guerras</a>
+        <a href="#t9">Arte</a>
+        <a href="#t10">Atualidade</a>
     </nav>
 </header>
 
 <main>
 
-    <!-- TELA 1 -->
-    <section id="t1" class="layout-lado">
-        <div class="texto">
-            <h2>Bem-Vindo!</h2>
-            <p>
-                Explore a Alemanha através de sua história, cultura, ciência, arquitetura,
-                conflitos e transformação ao longo dos séculos.
-            </p>
-        </div>
-        <img src="Caída del Muro de Berlín.jpeg" alt="Muro de Berlim">
-    </section>
+<!--Cada seção com a classe fade para animação-->
 
-    <!-- TELA 2 -->
-    <section id="t2" class="layout-lado">
-        <div class="texto">
-            <h2>História</h2>
-            <p>
-                A história da Alemanha é marcada por impérios, reformulações políticas,
-                guerras mundiais e reconstruções que moldaram o país como potência mundial.
-            </p>
-        </div>
-        <img src="hithler.jpeg" alt="Hitler">
-    </section>
+<section id="t1" class="layout-lado fade">
+    <div class="texto">
+        <h2>Bem-Vindo!</h2>
+        <p>
+            Explore a Alemanha através de sua história, cultura, ciência, arquitetura,
+            conflitos e transformação ao longo dos séculos.
+        </p>
+    </div>
+    <img src="Caída del Muro de Berlín.jpeg">
+</section>
 
-    <!-- TELA 3 -->
-    <section id="t3" class="layout-lado">
-        <div class="texto">
-            <h2>Cultura Alemã</h2>
-            <p>
-                A cultura alemã é rica e diversificada. O país é conhecido por festas tradicionais
-                como Oktoberfest, Carnaval de Colônia e mercados de Natal. Culinária típica inclui
-                salsichas, chucrute, pretzel e cervejas artesanais. Também é berço de Beethoven,
-                Bach, Goethe e os Irmãos Grimm. Os alemães valorizam pontualidade, disciplina
-                e organização.
-            </p>
-        </div>
-        <img src="ortoberfest.jpeg" alt="Oktoberfest">
-    </section>
+<section id="t2" class="layout-lado fade">
+    <div class="texto">
+        <h2>História</h2>
+        <p>
+            A história alemã é marcada por impérios, guerras mundiais
+            e reconstruções que moldaram o país como potência mundial.
+        </p>
+    </div>
+    <img src="hithler.jpeg">
+</section>
 
-    <!-- TELA 4 -->
-    <section id="t4" class="layout-lado">
-        <div class="texto">
-            <h2>Ciência e Filosofia</h2>
-            <p>
-                A Alemanha é lar de grandes cientistas e filósofos, incluindo Albert Einstein,
-                Kant, Nietzsche e muitos outros que revolucionaram a ciência e o pensamento moderno.
-            </p>
-        </div>
-        <img src="1934 - Albert Einstein durante una conferencia para la AAAS en el auditorio del Carnegie Institute of Technology, Pittsburgh, EEUU.jpeg" alt="Albert Einstein">
-    </section>
+<section id="t3" class="layout-lado fade">
+    <div class="texto">
+        <h2>Cultura Alemã</h2>
+        <p>Alemanha é terra de tradição, música clássica, festas e gastronomia única.</p>
+    </div>
+    <img src="ortoberfest.jpeg">
+</section>
 
-    <!-- TELA 5 -->
-    <section id="t5" class="layout-lado">
-        <div class="texto">
-            <h2>Economia e Tecnologia</h2>
-            <p>
-                A economia alemã é a mais forte da Europa, impulsionada pela indústria automobilística
-                (Volkswagen, BMW, Mercedes-Benz) e por setores de energia renovável. É referência em
-                inovação e exportação tecnológica.
-            </p>
-        </div>
-        <img src="bmw.jpeg" alt="Indústria Alemã">
-    </section>
+<section id="t4" class="layout-lado fade">
+    <div class="texto">
+        <h2>Ciência e Filosofia</h2>
+        <p>Einstein, Kant, Nietzsche e muitos outros revolucionaram o mundo.</p>
+    </div>
+    <img src="1934 - Albert Einstein durante una conferencia para la AAAS en el auditorio del Carnegie Institute of Technology, Pittsburgh, EEUU.jpeg">
+</section>
 
-    <!-- TELA 6 -->
-    <section id="t6" class="layout-lado">
-        <div class="texto">
-            <h2>Geografia e Turismo</h2>
-            <p>
-                A Alemanha faz fronteira com nove países e possui paisagens naturais como a Floresta Negra
-                e os Alpes Bávaros. Entre os pontos turísticos, destacam-se Berlim, Munique, Colônia,
-                Castelo de Neuschwanstein e o Portão de Brandemburgo.
-            </p>
-        </div>
-        <img src="📍 Black Forest Germany  📷 @carlo_wiewaswo.jpeg" alt="Floresta Negra">
-    </section>
+<section id="t5" class="layout-lado fade">
+    <div class="texto">
+        <h2>Economia e Tecnologia</h2>
+        <p>A maior potência industrial da Europa.</p>
+    </div>
+    <img src="bmw.jpeg">
+</section>
 
-    <!-- TELA 7 -->
-    <section id="t7" class="layout-lado">
-        <div class="texto">
-            <h2>Política e Sociedade</h2>
-            <p>
-                A Alemanha é uma república parlamentarista com forte sistema social e educação pública
-                gratuita. Angela Merkel foi uma das líderes mais influentes do século XXI. O país enfrenta
-                desafios de imigração e sustentabilidade energética.
-            </p>
-        </div>
-        <img src="mapa.germy.jpeg" alt="Mapa da Alemanha">
-    </section>
+<section id="t6" class="layout-lado fade">
+    <div class="texto">
+        <h2>Geografia e Turismo</h2>
+        <p>Floresta Negra, Alpes, castelos e cidades históricas.</p>
+    </div>
+    <img src="📍 Black Forest Germany  📷 @carlo_wiewaswo.jpeg">
+</section>
 
-    <!-- TELA 8 -->
-    <section id="t8" class="layout-lado">
-        <div class="texto">
-            <h2>Guerras e Conflitos</h2>
-            <p>
-                O século XX marcou profundamente o país com as duas guerras mundiais. Após a Segunda Guerra,
-                a Alemanha foi dividida entre Oriental e Ocidental. A queda do Muro de Berlim em 1989 marcou
-                o fim da Guerra Fria.
-            </p>
-        </div>
-        <img src="holocausto.ads.jpeg" alt="Guerras na Alemanha">
-    </section>
+<section id="t7" class="layout-lado fade">
+    <div class="texto">
+        <h2>Política e Sociedade</h2>
+        <p>Alemanha é referência em educação, tecnologia e direitos sociais.</p>
+    </div>
+    <img src="mapa.germy.jpeg">
+</section>
 
-    <!-- TELA 9 -->
-    <section id="t9" class="layout-lado">
-        <div class="texto">
-            <h2>Arte e Arquitetura</h2>
-            <p>
-                A Alemanha possui forte tradição artística, desde Dürer até o modernismo. Sua arquitetura vai
-                de castelos medievais a prédios futuristas e sustentáveis. Os museus de Berlim são referências
-                mundiais.
-            </p>
-        </div>
-        <img src="castegra.jpeg" alt="Catedral">
-    </section>
+<section id="t8" class="layout-lado fade">
+    <div class="texto">
+        <h2>Guerras e Conflitos</h2>
+        <p>As guerras moldaram profundamente a estrutura do país.</p>
+    </div>
+    <img src="holocausto.ads.jpeg">
+</section>
 
-    <!-- TELA 10 -->
-    <section id="t10" class="layout-lado">
-        <div class="texto">
-            <h2>Alemanha Contemporânea</h2>
-            <p>
-                Hoje, a Alemanha é uma das nações mais modernas, tecnológicas e culturalmente influentes do
-                mundo, mantendo forte compromisso com sustentabilidade e inovação.
-            </p>
-        </div>
-        <img src="bmw.jpeg" alt="Prédio da BMW">
-    </section>
+<section id="t9" class="layout-lado fade">
+    <div class="texto">
+        <h2>Arte e Arquitetura</h2>
+        <p>Do gótico aos edifícios futuristas.</p>
+    </div>
+    <img src="castegra.jpeg">
+</section>
+
+<section id="t10" class="layout-lado fade">
+    <div class="texto">
+        <h2>Alemanha Contemporânea</h2>
+        <p>Inovação, tecnologia e sustentabilidade.</p>
+    </div>
+    <img src="bmw.jpeg">
+</section>
 
 </main>
+
+<footer>
+    © 2025 — Criado por Pedro
+</footer>
 
 </body>
 </html>
